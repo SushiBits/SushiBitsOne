@@ -1,0 +1,15 @@
+[submodule "contrib/cmsis"]
+	path = contrib/cmsis
+	url = https://github.com/ARM-software/CMSIS_6
+[submodule "contrib/irqn"]
+	path = contrib/irqn
+	url = https://github.com/SushiBits/irqn
+[submodule "contrib/dap042"]
+	path = contrib/dap042
+	url = https://github.com/SushiBits/dap042
+[submodule "contrib/svdconv"]
+	path = contrib/svdconv
+	url = https://github.com/SushiBits/svdconv
+[submodule "contrib/libusb_stm32"]
+	path = contrib/libusb_stm32
+	url = https://github.com/dmitrystu/libusb_stm32.git

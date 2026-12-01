@@ -1,0 +1,23 @@
+{
+    "version": 4,
+    "configurations": [
+        {
+            "name": "Cortex-M Make",
+            "includePath": [
+                "${workspaceFolder}/include",
+                "${workspaceFolder}/contrib/platform/include",
+                "${workspaceFolder}/contrib/libusb_stm32/inc",
+                "${workspaceFolder}/contrib/cmsis/CMSIS/Core/Include"
+            ],
+            "defines": [
+                "STM32F103xB",
+                "HSE_VALUE=12000000",
+                "__OPTIMIZE__"
+            ],
+            "compilerPath": "C:\\Program Files (x86)\\Arm GNU Toolchain arm-none-eabi\\13.2 Rel1\\bin\\arm-none-eabi-gcc.exe",
+            "cStandard": "gnu17",
+            "cppStandard": "gnu++17",
+            "intelliSenseMode": "gcc-arm"
+        }
+    ]
+}

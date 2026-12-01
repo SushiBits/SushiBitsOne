@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Cortex Debug (J-Link)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "jlink",
+            "executable": "${workspaceFolder}/sbone-blink.elf",
+            "device": "STM32F103CB",
+            "interface": "jtag",
+            "svdFile": "${workspaceFolder}/contrib/platform/share/STM32F103xx.svd",
+            "ipAddress": "jlink.maxchan.xyz",
+            "runToEntryPoint": "main",
+            "preLaunchTask": "Build",
+            "serverpath": "C:\\Program Files\\SEGGER\\Jlink\\JLinkGDBServerCL.exe",
+            "serverArgs": ["-reset_type", "2"],
+            //"preLaunchCommands": ["monitor flash erase"]
+        },
+        {
+            "name": "Cortex Debug (Onboard CMSIS-DAP)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "executable": "${workspaceFolder}/sbone-blink.elf",
+            "svdFile": "${workspaceFolder}/contrib/platform/share/STM32F103xx.svd",
+            "preLaunchTask": "Build",
+            "configFiles": ["${workspaceFolder}/share/dap042.cfg"],
+            "runToEntryPoint": "main"
+        }
+    ]
+}

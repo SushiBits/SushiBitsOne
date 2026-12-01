@@ -1,32 +1,72 @@
-# SushiBits One
+# SUSHiBITS One
 
-ARM Cortex-M in Arduino form factor, and consumes very little power.
+SUSHiBITS One is an STM32 development board in an Arduino-compatible form
+factor. This repository contains the KiCad designs for the v9 and v10 boards
+and an STM32F103 firmware starting point.
 
-## Introduction & Goal
+## Board versions
 
-This is one of my "design challenges" to myself:
+Both designs use an STM32F103CB target microcontroller:
 
-*   Arduino-compatible form factor,
-*   Take an 48-pin STM32 microcontroller (since STM32F103CBT6 are that cheap,)
-*   Bring all I/O pins out somewhere, be it the connectors, JTAG or USB,
-*   No two pins can be shorted together,
-*   Use only switch-mode power supply,
-*   Two layer PCB only,
-*   Single side load.
+| Board | Design | USB interface |
+| --- | --- | --- |
+| One Pro v9 | [KiCad project](hardware/pro-v9/M193v9.kicad_pro) | Onboard STM32F042 running [dap042](contrib/dap042/README.md): CMSIS-DAP debugging and USB serial |
+| One v10 | [KiCad project](hardware/one-v10/M193v10.kicad_pro) | USB-to-UART bridge; no onboard CMSIS-DAP debugger |
 
-## Main components
+The [docs](docs) directory contains schematic PDFs for v9 and v10. The older
+v6 EAGLE design is available in the repository history.
 
-*   STM32 microcontroller in LQFP-48 package. I have tested the following:
-    *   STM32F072C8T6 (Cortex-M0 @48MHz)
-    *   STM32F103CBT6 (Cortex-M3 @72MHz)
-    *   STM32L151CCT6 (Cortex-M3 @32MHz, ULP)
-    *   STM32F303CCT6 (Cortex-M4F @72MHz)
-    *   STM32F373CCT6 (Cortex-M4F @72MHz)
-*   WCH CH340B: USB to UART adapter.
-*   TI TPS562200: VIN to 5V buck converter.
-*   TI LM3671-3.3: 5V to 3.3V buck converter.
+## Firmware
+
+The root firmware targets the STM32F103CB. It is currently a starting point:
+`main()` initializes SysTick and repeatedly delays; despite the output filename,
+it does not yet configure or blink an LED.
+
+Clone with submodules, or initialize them in an existing checkout:
+
+```sh
+git clone --recurse-submodules https://github.com/SushiBits/SushiBitsOne.git
+# In an existing checkout instead:
+git submodule update --init --recursive
+```
+
+Building requires GNU Make, Python 3, and an Arm GNU toolchain providing
+`arm-none-eabi-gcc` and `arm-none-eabi-objcopy`. From the repository root:
+
+```sh
+make          # sbone-blink.elf
+make hex      # sbone-blink.ihx
+make bin      # sbone-blink.bin
+make size     # report memory usage
+```
+
+`make clean` removes build outputs; `make distclean` also removes generated
+interrupt-handler headers.
+
+## Debugging
+
+The VS Code Cortex-Debug OpenOCD launch configuration uses
+[share/dap042.cfg](share/dap042.cfg), which selects CMSIS-DAP and JTAG for the
+STM32F103. It lets OpenOCD discover the probe. For v9, use the onboard dap042;
+v10 needs a separate compatible debug probe. The J-Link launch configuration
+contains machine-specific settings that may need adjustment.
+
+If OpenOCD does not discover the v9 probe, the
+[dap042 instructions](contrib/dap042/README.md#using-it-with-openocd) show how
+to select its USB VID and PID explicitly. That document also covers building
+the onboard probe firmware.
+
+## Repository layout
+
+- [hardware](hardware): KiCad schematics, boards, and projects.
+- [docs](docs): schematic PDFs.
+- [src](src), [include](include), and [Makefile](Makefile): target firmware.
+- [contrib](contrib): platform support and third-party submodules, including
+  the dap042 firmware.
+- [share](share): OpenOCD configuration.
 
 ## License
 
-This is [open source hardware](http://www.oshwa.org/), licensed under the
-[3-clause BSD license](LICENSE.md).
+The project is licensed under the [3-clause BSD license](LICENSE.md).
+Third-party components may have their own licenses; see their source and
+documentation.

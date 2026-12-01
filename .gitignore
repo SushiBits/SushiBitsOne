@@ -1,102 +1,117 @@
-# Ignore list for Eagle, a PCB layout tool
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/c_cpp_properties.json
+!.vscode/*.code-snippets
+!*.code-workspace
 
-# Backup files
-*.s#?
-*.b#?
-*.l#?
-*.s$?
-*.b$?
-*.l$?
+# Prerequisites
+*.d
 
-# Eagle project file
-# It contains a serial number and references to the file structure
-# on your computer.
-# comment the following line if you want to have your project file included.
-eagle.epf
+# Object files
+*.o
+*.ko
+*.obj
+*.elf
 
-# Autorouter files
-*.pro
-*.job
+# Linker output
+*.ilk
+*.map
+*.exp
 
-# CAM files
-*.$$$
-*.cmp
-*.ly2
-*.l15
-*.sol
-*.plc
-*.stc
-*.sts
-*.crc
-*.crs
+# Precompiled Headers
+*.gch
+*.pch
 
-*.dri
-*.drl
-*.gpi
-*.pls
-*.mil
+# Libraries
+*.lib
+*.a
+*.la
+*.lo
 
-*.drd
-*.drd.*
+# Shared objects (inc. Windows DLLs)
+*.dll
+*.so
+*.so.*
+*.dylib
 
-*.info
+# Executables
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex
+*.ihx
+*.bin
 
-*.eps
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
 
-# file locks introduced since 7.x
-*.lck
+# Kernel Module Compile Results
+*.mod*
+*.cmd
+.tmp_versions/
+modules.order
+Module.symvers
+Mkfile.old
+dkms.conf
 
-# Release files
-Gerber/
+# debug information files
+*.dwo
 
+# For PCBs designed using KiCad: https://www.kicad.org/
+# Format documentation: https://kicad.org/help/file-formats/
 
-# =========================
-# Operating System Files
-# =========================
+# Temporary files
+*.000
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups
+*-cache*
+*-bak
+*-bak*
+*~
+~*
+_autosave-*
+\#auto_saved_files\#
+*.tmp
+*-save.pro
+*-save.kicad_pcb
+fp-info-cache
+~*.lck
+\#auto_saved_files#
 
-# OSX
-# =========================
+# Netlist files (exported from Eeschema)
+*.net
 
-.DS_Store
-.AppleDouble
-.LSOverride
+# Autorouter files (exported from Pcbnew)
+*.dsn
+*.ses
 
-# Thumbnails
-._*
+# Exported BOM files
+*.xml
+*.csv
 
-# Files that might appear in the root of a volume
-.DocumentRevisions-V100
-.fseventsd
-.Spotlight-V100
-.TemporaryItems
-.Trashes
-.VolumeIcon.icns
+# Archived Backups (KiCad 6.0)
+**/*-backups/*.zip
 
-# Directories potentially created on remote AFP share
-.AppleDB
-.AppleDesktop
-Network Trash Folder
-Temporary Items
-.apdisk
+# Local git-based history (KiCad 9.0+)
+.history
 
-# Windows
-# =========================
+# Local project settings
+*.kicad_prl
 
-# Windows image file caches
-Thumbs.db
-ehthumbs.db
+# Auto-generated platform headers and handlers
+contrib/platform/include/stm32f1??x?_handlers.h
 
-# Folder config file
-Desktop.ini
-
-# Recycle Bin used on file shares
-$RECYCLE.BIN/
-
-# Windows Installer files
-*.cab
-*.msi
-*.msm
-*.msp
-
-# Windows shortcuts
-*.lnk
+.build/
+*.log

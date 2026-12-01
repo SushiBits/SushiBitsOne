@@ -17,6 +17,15 @@ The [docs](docs) directory contains schematic PDFs for v9 and v10, including
 the current [v9.1 (r9p1) schematic](docs/M193v9-r9p1.pdf) and the earlier
 v9.0 schematic. The older v6 EAGLE design is available in the repository history.
 
+## History
+
+SUSHiBITS One is a project more than a decade in the making; the repository
+history reaches back to 2017. An onboard USB-serial and CMSIS-DAP interface
+appeared in the v4 development history, and the debugger was brought back in
+the v6 EAGLE design. With One Pro v9.1, the onboard dap042 debugger finally
+works on the hardware. One v10 takes a simpler approach, using USB-to-UART
+instead of an onboard debugger.
+
 ## Firmware
 
 The root firmware targets the STM32F103CB. It is currently a starting point:
